@@ -596,21 +596,23 @@ export function Vitals({ ds, metrics: m, rows, crmRows }: { ds: Dataset; metrics
 }
 
 function Kpi({ label, icon, color, value, hint, pill, note, viz }: KpiProps) {
+  // One fixed skeleton for all six tiles: title, a pill row of fixed height (empty
+  // when there is no pill), the figure, a two-line note, the picture at the foot.
+  // With the pill sharing the title row, it wrapped in some tiles and not in
+  // others, and the big figures stood at different heights.
   return (
-    <div className="kpi-dots relative grid min-w-0 grid-rows-[auto_auto_auto_1fr] gap-0.5 overflow-hidden rounded-[14px] border border-hair bg-white px-3.5 pb-3.5 pt-3.5 shadow-[0_1px_2px_rgba(24,24,27,.04)] sm:px-[18px] sm:pt-4">
-      <div className="relative z-[1] flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-        <span className="flex min-w-0 items-center gap-2 text-[13.5px] font-[520] text-ink2">
-          <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] text-white" style={{ background: color }}>
-            <Icon name={icon} size={12} stroke={2.1} />
-          </span>
-          <span className="truncate">{label}</span>
-          {hint && <InfoDot text={hint} />}
+    <div className="kpi-dots relative grid min-w-0 grid-rows-[auto_auto_auto_auto_1fr] overflow-hidden rounded-[14px] border border-hair bg-white px-3.5 pb-3.5 pt-3.5 shadow-[0_1px_2px_rgba(24,24,27,.04)] sm:px-[18px] sm:pt-4">
+      <div className="relative z-[1] flex min-w-0 items-center gap-2 text-[13.5px] font-[520] text-ink2">
+        <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] text-white" style={{ background: color }}>
+          <Icon name={icon} size={12} stroke={2.1} />
         </span>
-        {pill}
+        <span className="truncate">{label}</span>
+        {hint && <InfoDot text={hint} />}
       </div>
-      <div className="fig relative z-[1] mt-2.5 whitespace-nowrap text-[25px] leading-[1.15] text-coal sm:text-[30px]">{value}</div>
-      <div className="relative z-[1] text-[12.5px] text-stone">{note}</div>
-      <div className="relative z-[1] mt-3 self-end">{viz}</div>
+      <div className="relative z-[1] mt-2 flex h-[22px] min-w-0 items-center">{pill}</div>
+      <div className="fig relative z-[1] mt-1.5 whitespace-nowrap text-[25px] leading-[1.15] text-coal sm:text-[30px]">{value}</div>
+      <div className="relative z-[1] mt-0.5 min-h-[38px] text-[12.5px] leading-[19px] text-stone">{note}</div>
+      <div className="relative z-[1] mt-2 self-end">{viz}</div>
     </div>
   )
 }
